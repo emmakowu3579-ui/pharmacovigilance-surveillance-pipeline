@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "faers-surveillance-pipeline"
+name = "pharmacovigilance-surveillance-pipeline"
 version = "0.1.0"
 description = "openFDA FAERS Bronze -> Silver -> Gold pharmacovigilance data pipeline"
 readme = "README.md"

@@ -36,7 +36,7 @@ flowchart LR
 ## Workspace Layout
 
 ```text
-epi_surveillance_pipeline/
+pharmacovigilance-surveillance-pipeline/
 ├── README.md                     # Project brief, architecture overview, and quickstart
 ├── LEARNING_TRACKER.md           # Concept checklist, build stage, and dated session log
 ├── .env.example                  # Optional local overrides (paths & openFDA API key)
