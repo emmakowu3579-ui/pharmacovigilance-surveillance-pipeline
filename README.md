@@ -42,8 +42,8 @@ pharmacovigilance-surveillance-pipeline/
 ├── .env.example                  # Optional local overrides (paths & openFDA API key)
 ├── .github/workflows/ci.yml      # GitHub Actions CI (ruff lint/format + offline pytest)
 ├── pyproject.toml                # Portable package metadata, Ruff lint/format, and pytest config
+├── uv.lock                       # Cross-platform dependency lockfile managed by uv
 ├── pytest.ini                    # Pytest discovery root and pythonpath configuration
-├── requirements.txt              # Pinned Python dependencies for the local .venv
 ├── docs/                         # Deep-dive technical notes & data contracts
 ├── notebooks/                    # Consolidated VS Code interactive walkthrough notebook
 │   ├── README.md                 # VS Code kernel setup and section map
@@ -73,38 +73,37 @@ pharmacovigilance-surveillance-pipeline/
 
 ## Quickstart (Current Stage: Step 5a Complete)
 
-Create/activate the local virtual environment and install dependencies:
+Sync the local virtual environment and exact locked dependencies with [`uv`](https://docs.astral.sh/uv/):
 
 ```powershell
-python -m venv .venv
-.venv\Scripts\pip.exe install -r requirements.txt
+uv sync
 ```
 
 Run code quality checks (`ruff`) and the full offline test suite (no internet required):
 
 ```powershell
-.venv\Scripts\ruff.exe check src flows tests
-.venv\Scripts\ruff.exe format --check src flows tests
-.venv\Scripts\pytest.exe -v
+uv run ruff check src flows tests
+uv run ruff format --check src flows tests
+uv run pytest -v
 ```
 
-Operate the pipeline through the CLI (`python -m src.cli`):
+Operate the pipeline through the CLI (`uv run python -m src.cli`):
 
 ```powershell
 # Check SQLite row counts, distinct keys, and watermark (Prefect-free)
-.venv\Scripts\python.exe -m src.cli counts
+uv run python -m src.cli counts
 
 # Run a bounded window (Bronze -> Silver -> Gold -> SQLite)
-.venv\Scripts\python.exe -m src.cli run --start-date 2025-01-01 --end-date 2025-04-01
+uv run python -m src.cli run --start-date 2025-01-01 --end-date 2025-04-01
 
 # Incremental catch-up from the SQLite watermark with 14-day overlap
-.venv\Scripts\python.exe -m src.cli catch-up
+uv run python -m src.cli catch-up
 
 # Explicit historical backfill (e.g., full year 2024 for ML training)
-.venv\Scripts\python.exe -m src.cli backfill --start-date 2024-01-01 --end-date 2025-01-01
+uv run python -m src.cli backfill --start-date 2024-01-01 --end-date 2025-01-01
 
 # Serve the daily schedule (06:00 UTC by default; override with --cron)
-.venv\Scripts\python.exe -m src.cli serve
+uv run python -m src.cli serve
 ```
 
 Or open [`notebooks/faers_surveillance_walkthrough.ipynb`](./notebooks/faers_surveillance_walkthrough.ipynb) in VS Code, select the `.venv` kernel, and run cells interactively.
@@ -119,7 +118,7 @@ Or open [`notebooks/faers_surveillance_walkthrough.ipynb`](./notebooks/faers_sur
 - [x] **Step 2:** Silver data contract validation (`serious_reports <= total_reports`), quarantine routing, and Bronze replay
 - [x] **Step 3:** Gold biostatistical features and atomic, idempotent SQLite Silver + Gold upserts
 - [x] **Step 4:** Lean 4-task Prefect orchestration (`flows/faers_ingestion.py`), CLI (`src/cli.py`), daily schedule (`0 6 * * *`), and offline flow tests
-- [x] **Step 5a:** DataOps hardening (`pyproject.toml`, `ruff` linting/formatting, `.gitignore` + Git init, and GitHub Actions CI workflow)
+- [x] **Step 5a:** DataOps hardening (`uv` + `uv.lock`, `pyproject.toml`, `ruff` linting/formatting, `.gitignore` + GitHub repo, and GitHub Actions CI workflow)
 - [ ] **Step 5b:** Historical backfill & MLOps forecasting (`XGBoost`/`LightGBM`, `TimeSeriesSplit`, Optuna, MLflow, champion/challenger gate)
 
 See [`LEARNING_TRACKER.md`](./LEARNING_TRACKER.md) for the full concept checklist and session log.
