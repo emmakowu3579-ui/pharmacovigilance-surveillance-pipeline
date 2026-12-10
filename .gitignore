@@ -1,0 +1,73 @@
+# =============================================================================
+# Local Medallion Data Layers
+# Ignore all local surveillance datasets & nested snapshots while keeping the
+# folder skeleton tracked in Git via .gitkeep files.
+# =============================================================================
+data/bronze/*
+!data/bronze/.gitkeep
+
+data/quarantine/*
+!data/quarantine/.gitkeep
+
+data/silver/*
+!data/silver/.gitkeep
+
+data/gold/*
+!data/gold/.gitkeep
+
+# Local analytical databases / warehouse files
+*.duckdb
+*.duckdb.wal
+*.sqlite
+*.sqlite3
+*.db
+
+# =============================================================================
+# Secrets & Environment Variables
+# Never commit API keys (e.g., OPENFDA_API_KEY) or credentials.
+# =============================================================================
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.secret
+
+# =============================================================================
+# Python Virtual Environments & Caches
+# =============================================================================
+.venv/
+venv/
+env/
+.conda/
+
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Test, lint, type-check, and notebook caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# =============================================================================
+# Reference Repository (local learning reference only — not part of this repo)
+# =============================================================================
+market-data-ml-pipeline/
+
+# =============================================================================
+# Orchestration, Logs & OS/Editor Files
+# =============================================================================
+.prefect/
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "faers-surveillance-pipeline"
+version = "0.1.0"
+description = "openFDA FAERS Bronze -> Silver -> Gold pharmacovigilance data pipeline"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.139.0,<0.145.0",
+    "httpx>=0.28.0",
+    "polars>=1.21.0",
+    "prefect>=3.0.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ipykernel>=6.29.0",
+    "pytest>=8.0.0,<9.0.0",
+    "ruff>=0.9.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["src*", "flows*"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+exclude = [
+    ".venv",
+    ".prefect",
+    "market-data-ml-pipeline",
+    "notebooks",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = [
+    "E501",  # Allow descriptive inline comments and SQL strings beyond 100 chars
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
